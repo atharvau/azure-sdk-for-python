@@ -1,61 +1,82 @@
-# Microsoft Azure SDK for Python
-
-This is the Microsoft Azure Workloadorchestration Management Client Library.
-This package has been tested with Python 3.9+.
-For a more complete view of Azure libraries, see the [azure sdk python release](https://aka.ms/azsdk/python/all).
-
-## _Disclaimer_
-
-_Azure SDK Python packages support for Python 2.7 has ended 01 January 2022. For more information and questions, please refer to https://github.com/Azure/azure-sdk-for-python/issues/20691_
+# Workloadorchestration Management client library for Python
+<!-- write necessary description of service -->
 
 ## Getting started
-
-### Prerequisites
-
-- Python 3.9+ is required to use this package.
-- [Azure subscription](https://azure.microsoft.com/free/)
 
 ### Install the package
 
 ```bash
-pip install azure-mgmt-workloadorchestration
-pip install azure-identity
+python -m pip install azure-mgmt-workloadorchestration
 ```
 
-### Authentication
+#### Prequisites
 
-By default, [Azure Active Directory](https://aka.ms/awps/aad) token authentication depends on correct configuration of the following environment variables.
+- Python 3.10 or later is required to use this package.
+- You need an [Azure subscription][azure_sub] to use this package.
+- An existing Workloadorchestration Management instance.
 
-- `AZURE_CLIENT_ID` for Azure client ID.
-- `AZURE_TENANT_ID` for Azure tenant ID.
-- `AZURE_CLIENT_SECRET` for Azure client secret.
+### Use with AI tools
 
-In addition, Azure subscription ID can be configured via environment variable `AZURE_SUBSCRIPTION_ID`.
+AI coding tools such as VS Code and GitHub Copilot can help you write and debug code that uses this library. See [Using the Azure SDK for Python with AI tools](https://aka.ms/azsdk/python/ai) for available integrations.
 
-With above configuration, client can be authenticated by following code:
+#### Create with an Azure Active Directory Credential
+To use an [Azure Active Directory (AAD) token credential][authenticate_with_token],
+provide an instance of the desired credential type obtained from the
+[azure-identity][azure_identity_credentials] library.
+
+To authenticate with AAD, you must first [pip][pip] install [`azure-identity`][azure_identity_pip]
+
+After setup, you can choose which type of [credential][azure_identity_credentials] from azure.identity to use.
+As an example, [DefaultAzureCredential][default_azure_credential] can be used to authenticate the client:
+
+Set the values of the client ID, tenant ID, and client secret of the AAD application as environment variables:
+`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_CLIENT_SECRET`
+
+Use the returned token credential to authenticate the client:
 
 ```python
-from azure.identity import DefaultAzureCredential
-from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
-import os
-
-sub_id = os.getenv("AZURE_SUBSCRIPTION_ID")
-client = WorkloadOrchestrationMgmtClient(credential=DefaultAzureCredential(), subscription_id=sub_id)
+>>> from azure.mgmt.workloadorchestration import EdgeClient
+>>> from azure.identity import DefaultAzureCredential
+>>> client = EdgeClient(endpoint='<endpoint>', credential=DefaultAzureCredential())
 ```
 
 ## Examples
 
-Code samples for this package can be found at:
-- [Search Workloadorchestration Management](https://docs.microsoft.com/samples/browse/?languages=python&term=Getting%20started%20-%20Managing&terms=Getting%20started%20-%20Managing) on docs.microsoft.com
-- [Azure Python Mgmt SDK Samples Repo](https://aka.ms/azsdk/python/mgmt/samples)
+```python
+>>> from azure.mgmt.workloadorchestration import EdgeClient
+>>> from azure.identity import DefaultAzureCredential
+>>> from azure.core.exceptions import HttpResponseError
 
+>>> client = EdgeClient(endpoint='<endpoint>', credential=DefaultAzureCredential())
+>>> try:
+        <!-- write test code here -->
+    except HttpResponseError as e:
+        print('service responds error: {}'.format(e.response.json()))
 
-## Troubleshooting
+```
 
-## Next steps
+## Contributing
 
-## Provide Feedback
+This project welcomes contributions and suggestions. Most contributions require
+you to agree to a Contributor License Agreement (CLA) declaring that you have
+the right to, and actually do, grant us the rights to use your contribution.
+For details, visit https://cla.microsoft.com.
 
-If you encounter any bugs or have suggestions, please file an issue in the
-[Issues](https://github.com/Azure/azure-sdk-for-python/issues)
-section of the project. 
+When you submit a pull request, a CLA-bot will automatically determine whether
+you need to provide a CLA and decorate the PR appropriately (e.g., label,
+comment). Simply follow the instructions provided by the bot. You will only
+need to do this once across all repos using our CLA.
+
+This project has adopted the
+[Microsoft Open Source Code of Conduct][code_of_conduct]. For more information,
+see the Code of Conduct FAQ or contact opencode@microsoft.com with any
+additional questions or comments.
+
+<!-- LINKS -->
+[code_of_conduct]: https://opensource.microsoft.com/codeofconduct/
+[authenticate_with_token]: https://docs.microsoft.com/azure/cognitive-services/authentication?tabs=powershell#authenticate-with-an-authentication-token
+[azure_identity_credentials]: https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/identity/azure-identity#credentials
+[azure_identity_pip]: https://pypi.org/project/azure-identity/
+[default_azure_credential]: https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/identity/azure-identity#defaultazurecredential
+[pip]: https://pypi.org/project/pip/
+[azure_sub]: https://azure.microsoft.com/free/

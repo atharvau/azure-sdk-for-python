@@ -1,3 +1,4 @@
+# pylint: disable=line-too-long,useless-suppression
 # coding=utf-8
 # --------------------------------------------------------------------------
 # Copyright (c) Microsoft Corporation. All rights reserved.
@@ -8,7 +9,7 @@
 
 from azure.identity import DefaultAzureCredential
 
-from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
+from azure.mgmt.workloadorchestration import EdgeClient
 
 """
 # PREREQUISITES
@@ -25,18 +26,18 @@ from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
 
 
 def main():
-    client = WorkloadOrchestrationMgmtClient(
+    client = EdgeClient(
         credential=DefaultAzureCredential(),
         subscription_id="SUBSCRIPTION_ID",
     )
 
     response = client.schema_references.list_by_resource_group(
-        resource_uri="jdvtghygpz",
+        resource_uri="subscriptions/612CB927-8AC8-42DD-B74E-C676C3960BA5/resourceGroups/rgconfigurationmanager/providers/Microsoft.Edge/targets/testTarget",
     )
     for item in response:
         print(item)
 
 
-# x-ms-original-file: 2025-06-01/SchemaReferences_ListByResourceGroup_MaximumSet_Gen.json
+# x-ms-original-file: 2026-05-01-preview/SchemaReferences_ListByResourceGroup_MaximumSet_Gen.json
 if __name__ == "__main__":
     main()

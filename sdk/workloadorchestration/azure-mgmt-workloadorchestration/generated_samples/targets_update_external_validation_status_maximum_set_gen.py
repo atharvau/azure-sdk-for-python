@@ -8,7 +8,7 @@
 
 from azure.identity import DefaultAzureCredential
 
-from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
+from azure.mgmt.workloadorchestration import EdgeClient
 
 """
 # PREREQUISITES
@@ -25,7 +25,7 @@ from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
 
 
 def main():
-    client = WorkloadOrchestrationMgmtClient(
+    client = EdgeClient(
         credential=DefaultAzureCredential(),
         subscription_id="SUBSCRIPTION_ID",
     )
@@ -35,14 +35,14 @@ def main():
         target_name="testname",
         body={
             "errorDetails": {},
-            "externalValidationId": "ivsjzwy",
-            "solutionVersionId": "shntcsuwlmpehmuqkrbf",
+            "externalValidationId": "cds",
+            "solutionVersionId": "foxslnpcddxwvbatisyxhbsusmnqk",
             "validationStatus": "Valid",
         },
     ).result()
     print(response)
 
 
-# x-ms-original-file: 2025-06-01/Targets_UpdateExternalValidationStatus_MaximumSet_Gen.json
+# x-ms-original-file: 2026-05-01-preview/Targets_UpdateExternalValidationStatus_MaximumSet_Gen.json
 if __name__ == "__main__":
     main()

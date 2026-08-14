@@ -8,7 +8,7 @@
 
 from azure.identity import DefaultAzureCredential
 
-from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
+from azure.mgmt.workloadorchestration import EdgeClient
 
 """
 # PREREQUISITES
@@ -25,7 +25,7 @@ from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
 
 
 def main():
-    client = WorkloadOrchestrationMgmtClient(
+    client = EdgeClient(
         credential=DefaultAzureCredential(),
         subscription_id="SUBSCRIPTION_ID",
     )
@@ -34,11 +34,11 @@ def main():
         resource_group_name="rgconfigurationmanager",
         context_name="testname",
         workflow_name="testname",
-        version_name="testname",
+        version_name="abcde",
     )
     print(response)
 
 
-# x-ms-original-file: 2025-06-01/WorkflowVersions_Get_MaximumSet_Gen.json
+# x-ms-original-file: 2026-05-01-preview/WorkflowVersions_Get_MaximumSet_Gen.json
 if __name__ == "__main__":
     main()

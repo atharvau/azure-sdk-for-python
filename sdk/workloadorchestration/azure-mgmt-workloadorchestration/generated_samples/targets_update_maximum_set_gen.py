@@ -9,7 +9,7 @@
 
 from azure.identity import DefaultAzureCredential
 
-from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
+from azure.mgmt.workloadorchestration import EdgeClient
 
 """
 # PREREQUISITES
@@ -26,7 +26,7 @@ from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
 
 
 def main():
-    client = WorkloadOrchestrationMgmtClient(
+    client = EdgeClient(
         credential=DefaultAzureCredential(),
         subscription_id="SUBSCRIPTION_ID",
     )
@@ -36,21 +36,21 @@ def main():
         target_name="testname",
         properties={
             "properties": {
-                "capabilities": ["dasqhyxfakivfzqb"],
+                "capabilities": ["nbizsvnhtvhposoccvfwaf"],
                 "contextId": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}",
-                "description": "yhnhdpznncdvncmnvoeohqjx",
-                "displayName": "pguujtzjjvixgjitugybrefp",
-                "hierarchyLevel": "hfyntwxetgsmnucbjvvphtyxu",
+                "description": "gvtsccujzvogbzzccu",
+                "displayName": "zkcgsktvpwlsxtnuowajfmu",
+                "hierarchyLevel": "zwsfzqtsyswpbbakmorrzepb",
                 "solutionScope": "testname",
                 "state": "active",
                 "targetSpecification": {},
             },
-            "tags": {"key8026": "yoosplotwgoquvpox"},
+            "tags": {},
         },
     ).result()
     print(response)
 
 
-# x-ms-original-file: 2025-06-01/Targets_Update_MaximumSet_Gen.json
+# x-ms-original-file: 2026-05-01-preview/Targets_Update_MaximumSet_Gen.json
 if __name__ == "__main__":
     main()

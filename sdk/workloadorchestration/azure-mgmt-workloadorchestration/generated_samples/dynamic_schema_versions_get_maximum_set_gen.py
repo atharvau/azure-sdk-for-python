@@ -8,7 +8,7 @@
 
 from azure.identity import DefaultAzureCredential
 
-from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
+from azure.mgmt.workloadorchestration import EdgeClient
 
 """
 # PREREQUISITES
@@ -25,7 +25,7 @@ from azure.mgmt.workloadorchestration import WorkloadOrchestrationMgmtClient
 
 
 def main():
-    client = WorkloadOrchestrationMgmtClient(
+    client = EdgeClient(
         credential=DefaultAzureCredential(),
         subscription_id="SUBSCRIPTION_ID",
     )
@@ -34,11 +34,11 @@ def main():
         resource_group_name="rgconfigurationmanager",
         schema_name="testname",
         dynamic_schema_name="testname",
-        schema_version_name="1.0.0",
+        dynamic_schema_version_name="1.0.0",
     )
     print(response)
 
 
-# x-ms-original-file: 2025-06-01/DynamicSchemaVersions_Get_MaximumSet_Gen.json
+# x-ms-original-file: 2026-05-01-preview/DynamicSchemaVersions_Get_MaximumSet_Gen.json
 if __name__ == "__main__":
     main()
